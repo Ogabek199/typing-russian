@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #fafaf9;
+  --fg: #1c1917;
+  --muted: #a8a29e;
+  --line: #e7e5e4;
+  --key: #ffffff;
+  --bad: #dc2626;
+  --ok: #16a34a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111110;
+    --fg: #f5f5f4;
+    --muted: #78716c;
+    --line: #292524;
+    --key: #1c1917;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #111110;
+  --fg: #f5f5f4;
+  --muted: #78716c;
+  --line: #292524;
+  --key: #1c1917;
+}
+
+/* Tailwind utility → tokenlar */
+@theme {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-key: var(--key);
+  --color-bad: var(--bad);
+  --color-ok: var(--ok);
+  --font-sans: Inter, system-ui, sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --radius-pill: 999px;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes key-flash-error {
+  0%,
+  100% {
+    background-color: var(--key);
+    color: var(--fg);
+  }
+  35% {
+    background-color: var(--bad);
+    color: #ffffff;
+  }
+}
+
+.flash-error {
+  animation: key-flash-error 0.35s ease;
+}
+
+@keyframes cursor-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.char-current {
+  animation: cursor-pulse 1s ease-in-out infinite;
+}
